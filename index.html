@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Privacy Policy — VPN Internet Share</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg:        #080c14;
+    --surface:   #0d1420;
+    --card:      #111927;
+    --border:    #1e2d42;
+    --orange:    #ff6b2b;
+    --orange-dim:#c04d18;
+    --cyan:      #29d4f5;
+    --text:      #e8edf5;
+    --muted:     #6b7f96;
+    --mono:      'JetBrains Mono', monospace;
+    --sans:      'Syne', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ─────────────────────────────────────────── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.025;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── GRID BG ───────────────────────────────────────────────────────── */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(41,212,245,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(41,212,245,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── HERO ──────────────────────────────────────────────────────────── */
+  .hero {
+    position: relative;
+    z-index: 1;
+    min-height: 340px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 24px 60px;
+    overflow: hidden;
+  }
+
+  .hero-glow {
+    position: absolute;
+    top: -80px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(ellipse, rgba(255,107,43,0.18) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .hero-glow-2 {
+    position: absolute;
+    bottom: -100px;
+    right: -100px;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(ellipse, rgba(41,212,245,0.10) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,107,43,0.10);
+    border: 1px solid rgba(255,107,43,0.25);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--orange);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--orange);
+    box-shadow: 0 0 8px var(--orange);
+    animation: pulse 2s ease infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%       { opacity: 0.4; transform: scale(0.8); }
+  }
+
+  .hero h1 {
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 16px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  .hero h1 span {
+    background: linear-gradient(120deg, var(--orange) 0%, #ff9a4d 50%, var(--cyan) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--muted);
+    animation: fadeUp 0.6s 0.2s ease both;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero-sub span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .hero-sub span::before {
+    content: '—';
+    color: var(--orange);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── LAYOUT ────────────────────────────────────────────────────────── */
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0 24px 100px;
+  }
+
+  /* ── SUMMARY CARDS ─────────────────────────────────────────────────── */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 60px;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .summary-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+
+  .summary-card:hover {
+    border-color: rgba(255,107,43,0.35);
+    transform: translateY(-2px);
+  }
+
+  .summary-icon {
+    font-size: 24px;
+    flex-shrink: 0;
+    line-height: 1;
+    margin-top: 2px;
+  }
+
+  .summary-card h4 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--orange);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .summary-card p {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* ── SECTIONS ──────────────────────────────────────────────────────── */
+  .section {
+    margin-bottom: 48px;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .section-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--orange);
+    background: rgba(255,107,43,0.10);
+    border: 1px solid rgba(255,107,43,0.20);
+    border-radius: 6px;
+    padding: 4px 10px;
+    letter-spacing: 0.08em;
+    flex-shrink: 0;
+  }
+
+  .section h2 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  .section-body {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+  }
+
+  .section-body p {
+    font-family: var(--mono);
+    font-size: 13.5px;
+    color: #a8b8cc;
+    line-height: 1.8;
+    margin-bottom: 14px;
+  }
+
+  .section-body p:last-child { margin-bottom: 0; }
+
+  /* ── LIST ──────────────────────────────────────────────────────────── */
+  .policy-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .policy-list li {
+    font-family: var(--mono);
+    font-size: 13.5px;
+    color: #a8b8cc;
+    line-height: 1.7;
+    padding: 10px 0 10px 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    position: relative;
+  }
+
+  .policy-list li:last-child { border-bottom: none; }
+
+  .policy-list li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--orange);
+    font-size: 11px;
+    top: 12px;
+  }
+
+  /* ── HIGHLIGHT BOX ─────────────────────────────────────────────────── */
+  .highlight-box {
+    background: rgba(255,107,43,0.06);
+    border: 1px solid rgba(255,107,43,0.20);
+    border-left: 3px solid var(--orange);
+    border-radius: 0 12px 12px 0;
+    padding: 16px 20px;
+    margin: 16px 0;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: #c8d8e8;
+    line-height: 1.7;
+  }
+
+  .info-box {
+    background: rgba(41,212,245,0.05);
+    border: 1px solid rgba(41,212,245,0.15);
+    border-left: 3px solid var(--cyan);
+    border-radius: 0 12px 12px 0;
+    padding: 16px 20px;
+    margin: 16px 0;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: #c8d8e8;
+    line-height: 1.7;
+  }
+
+  /* ── TABLE ─────────────────────────────────────────────────────────── */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    margin-top: 8px;
+  }
+
+  .data-table th {
+    text-align: left;
+    padding: 10px 14px;
+    color: var(--orange);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    border-bottom: 1px solid var(--border);
+    font-weight: 600;
+  }
+
+  .data-table td {
+    padding: 12px 14px;
+    color: #a8b8cc;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    vertical-align: top;
+  }
+
+  .data-table tr:last-child td { border-bottom: none; }
+
+  .data-table tr:hover td {
+    background: rgba(255,255,255,0.02);
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .tag-no   { background: rgba(0,220,100,0.12); color: #00dc64; border: 1px solid rgba(0,220,100,0.2); }
+  .tag-yes  { background: rgba(255,107,43,0.12); color: var(--orange); border: 1px solid rgba(255,107,43,0.2); }
+  .tag-3rd  { background: rgba(41,212,245,0.10); color: var(--cyan); border: 1px solid rgba(41,212,245,0.2); }
+
+  /* ── CONTACT SECTION ───────────────────────────────────────────────── */
+  .contact-card {
+    background: linear-gradient(135deg, rgba(255,107,43,0.08) 0%, rgba(41,212,245,0.05) 100%);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 36px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact-card::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(255,107,43,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .contact-card h2 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 12px;
+  }
+
+  .contact-card p {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--orange);
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 28px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.02em;
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(255,107,43,0.30);
+  }
+
+  .contact-link:hover {
+    background: #ff7a3d;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(255,107,43,0.40);
+  }
+
+  /* ── FOOTER ────────────────────────────────────────────────────────── */
+  footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 32px 24px 48px;
+    border-top: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  footer strong {
+    color: var(--orange);
+    font-weight: 600;
+  }
+
+  /* ── TOC SIDEBAR ───────────────────────────────────────────────────── */
+  .toc {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 48px;
+    animation: fadeUp 0.5s 0.25s ease both;
+  }
+
+  .toc-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--orange);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .toc-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .toc-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+  }
+
+  .toc-list a {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--muted);
+    text-decoration: none;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 12px;
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+  }
+
+  .toc-list a:hover {
+    color: var(--orange);
+    border-color: rgba(255,107,43,0.3);
+    background: rgba(255,107,43,0.06);
+  }
+
+  /* ── DIVIDER ───────────────────────────────────────────────────────── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 48px 0;
+  }
+
+  /* ── RESPONSIVE ────────────────────────────────────────────────────── */
+  @media (max-width: 600px) {
+    .section-body { padding: 20px; }
+    .contact-card { padding: 24px; }
+    .summary-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 400px) {
+    .summary-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ HERO ════════════════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow-2"></div>
+  <div class="badge">Cyber Terrorist Dragon</div>
+  <h1>Privacy Policy<br/><span>VPN Internet Share</span></h1>
+  <div class="hero-sub">
+    <span>Effective: May 2025</span>
+    <span>Last Updated: May 2025</span>
+    <span>Version 1.0</span>
+  </div>
+</section>
+
+<!-- ══ MAIN CONTENT ═════════════════════════════════════════════════════ -->
+<div class="wrapper">
+
+  <!-- Quick summary cards -->
+  <div class="summary-grid">
+    <div class="summary-card">
+      <div class="summary-icon">🔒</div>
+      <div>
+        <h4>No Traffic Logs</h4>
+        <p>We never log, inspect, or store any data passing through your proxy.</p>
+      </div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-icon">🚫</div>
+      <div>
+        <h4>No Data Sold</h4>
+        <p>Your personal information is never sold to any third party. Ever.</p>
+      </div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-icon">📱</div>
+      <div>
+        <h4>On-Device Only</h4>
+        <p>Proxy settings and profiles stay on your device in local storage.</p>
+      </div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-icon">📊</div>
+      <div>
+        <h4>Ads Are Present</h4>
+        <p>AdMob ads collect limited anonymous data per Google's policy.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Table of Contents -->
+  <div class="toc">
+    <div class="toc-title">Contents</div>
+    <ul class="toc-list">
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#data-collected">Data We Collect</a></li>
+      <li><a href="#proxy-traffic">Proxy Traffic</a></li>
+      <li><a href="#third-party">Third-Party Services</a></li>
+      <li><a href="#permissions">Permissions</a></li>
+      <li><a href="#data-storage">Data Storage</a></li>
+      <li><a href="#children">Children</a></li>
+      <li><a href="#your-rights">Your Rights</a></li>
+      <li><a href="#changes">Policy Changes</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- 1. Overview -->
+  <div class="section" id="overview">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2>Overview</h2>
+    </div>
+    <div class="section-body">
+      <p>VPN Internet Share ("the App") is developed and operated by <strong>Cyber Terrorist Dragon</strong>. The App allows you to share an existing VPN or network connection from your Android device to other devices on the same local network via an HTTP/HTTPS or SOCKS5 proxy server.</p>
+      <p>This Privacy Policy explains what information we collect, why we collect it, and how we use it. By using the App, you agree to the terms described in this policy.</p>
+      <div class="highlight-box">
+        <strong>The short version:</strong> VPN Internet Share does not collect, log, transmit, or sell any personal data or proxy traffic. The only external data flow is through Google AdMob advertisements, which are governed by Google's own privacy policy.
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Data Collected -->
+  <div class="section" id="data-collected">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2>Data We Collect</h2>
+    </div>
+    <div class="section-body">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Data Type</th>
+            <th>Collected?</th>
+            <th>Stored?</th>
+            <th>Transmitted?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Proxy traffic content</td>
+            <td><span class="tag tag-no">Never</span></td>
+            <td><span class="tag tag-no">Never</span></td>
+            <td><span class="tag tag-no">Never</span></td>
+          </tr>
+          <tr>
+            <td>Proxy settings (port, mode)</td>
+            <td><span class="tag tag-yes">Local only</span></td>
+            <td><span class="tag tag-yes">On device</span></td>
+            <td><span class="tag tag-no">Never</span></td>
+          </tr>
+          <tr>
+            <td>Connection profiles</td>
+            <td><span class="tag tag-yes">Local only</span></td>
+            <td><span class="tag tag-yes">On device</span></td>
+            <td><span class="tag tag-no">Never</span></td>
+          </tr>
+          <tr>
+            <td>Session history (duration, bytes)</td>
+            <td><span class="tag tag-yes">Local only</span></td>
+            <td><span class="tag tag-yes">On device</span></td>
+            <td><span class="tag tag-no">Never</span></td>
+          </tr>
+          <tr>
+            <td>Client IP addresses (connected devices)</td>
+            <td><span class="tag tag-yes">In memory</span></td>
+            <td><span class="tag tag-no">Not persisted</span></td>
+            <td><span class="tag tag-no">Never</span></td>
+          </tr>
+          <tr>
+            <td>Device identifiers (for ads)</td>
+            <td><span class="tag tag-3rd">AdMob only</span></td>
+            <td><span class="tag tag-3rd">By Google</span></td>
+            <td><span class="tag tag-3rd">To Google</span></td>
+          </tr>
+          <tr>
+            <td>Crash / error reports</td>
+            <td><span class="tag tag-no">Never</span></td>
+            <td><span class="tag tag-no">Never</span></td>
+            <td><span class="tag tag-no">Never</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 3. Proxy Traffic -->
+  <div class="section" id="proxy-traffic">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2>Proxy Traffic</h2>
+    </div>
+    <div class="section-body">
+      <p>The core function of this App is to relay network traffic between your connected VPN and other devices. We want to be explicit about how this works:</p>
+      <ul class="policy-list">
+        <li>All traffic passing through the proxy exists only as in-memory byte streams. It is never written to disk, logged, or inspected for content.</li>
+        <li>The App does not perform deep packet inspection, man-in-the-middle decryption, or any form of content analysis on proxied traffic.</li>
+        <li>When the proxy server stops (either by user action or system event), all in-memory connection data is immediately discarded.</li>
+        <li>Connected client IP addresses are displayed in real-time within the App for informational purposes only and are not stored persistently anywhere.</li>
+      </ul>
+      <div class="info-box">
+        <strong>Note on HTTPS traffic:</strong> The App supports CONNECT tunneling for HTTPS. This means HTTPS traffic passes through as an encrypted tunnel — the App cannot see or read its contents.
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Third-Party Services -->
+  <div class="section" id="third-party">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2>Third-Party Services</h2>
+    </div>
+    <div class="section-body">
+      <p>The App integrates the following third-party services. Each operates under its own privacy policy:</p>
+
+      <p style="margin-top:20px; font-weight:700; color:var(--text);">Google AdMob</p>
+      <p>The App displays advertisements served by Google AdMob. AdMob may collect device identifiers, IP addresses, and app usage data to serve personalised or non-personalised ads. This data is collected and processed by Google, not by Cyber Terrorist Dragon.</p>
+      <ul class="policy-list">
+        <li>Google's Privacy Policy: <span style="color:var(--cyan);">policies.google.com/privacy</span></li>
+        <li>You can opt out of personalised ads via your device's Ads settings (Settings → Google → Ads → Opt out of Ads Personalization).</li>
+        <li>AdMob SDK may collect: Advertising ID, device type, OS version, app interactions, and coarse location.</li>
+      </ul>
+
+      <p style="margin-top:20px; font-weight:700; color:var(--text);">Meta Audience Network</p>
+      <p>The App may also show ads through Meta Audience Network. Meta may collect similar identifiers and usage signals for ad targeting purposes, governed by Meta's own data policy.</p>
+      <ul class="policy-list">
+        <li>Meta's Privacy Policy: <span style="color:var(--cyan);">facebook.com/policy.php</span></li>
+        <li>You can manage Meta ad preferences at your.facebook.com/ads/preferences</li>
+      </ul>
+
+      <div class="highlight-box">
+        Neither Google nor Meta have access to any proxy traffic, connection logs, or the content of any data you transmit through the App.
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Permissions -->
+  <div class="section" id="permissions">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2>App Permissions</h2>
+    </div>
+    <div class="section-body">
+      <p>The App requests the following Android permissions and uses them only for the stated purposes:</p>
+      <ul class="policy-list">
+        <li><strong>INTERNET</strong> — Required to create and operate the proxy server socket and relay network traffic.</li>
+        <li><strong>FOREGROUND_SERVICE / FOREGROUND_SERVICE_DATA_SYNC</strong> — Required to keep the proxy running reliably in the background while you use other apps.</li>
+        <li><strong>RECEIVE_BOOT_COMPLETED</strong> — Required for the optional "Auto-start on boot" feature. Only used if you enable this setting.</li>
+        <li><strong>POST_NOTIFICATIONS</strong> — Required on Android 13+ to show the persistent proxy status notification and Kill Switch alerts.</li>
+        <li><strong>SCHEDULE_EXACT_ALARM / USE_EXACT_ALARM</strong> — Required for the optional scheduled proxy feature. Only used if you configure a schedule.</li>
+        <li><strong>ACCESS_NETWORK_STATE / CHANGE_NETWORK_STATE</strong> — Required to detect network changes and automatically refresh the displayed IP addresses.</li>
+      </ul>
+      <div class="info-box">
+        No permissions are used to access your contacts, camera, microphone, location, files, or any other personal data unrelated to proxy operation.
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Data Storage -->
+  <div class="section" id="data-storage">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <h2>Data Storage &amp; Retention</h2>
+    </div>
+    <div class="section-body">
+      <p>All data stored by the App is saved locally on your device using Android's SharedPreferences and a local Room database. This includes:</p>
+      <ul class="policy-list">
+        <li>Connection profiles (name, port, mode, optional auth credentials)</li>
+        <li>App settings (auto-start, kill switch, bandwidth limit, schedule)</li>
+        <li>Session history (start time, duration, bytes transferred, connection count)</li>
+        <li>Proxy logs (stored in memory during the session, exportable by you, cleared when the session ends or you clear them manually)</li>
+      </ul>
+      <p>None of this data is backed up to any server operated by Cyber Terrorist Dragon. If you uninstall the App, all locally stored data is permanently deleted from your device.</p>
+      <div class="highlight-box">
+        Authentication credentials (username and password) you enter for proxy authentication are stored only on your device in SharedPreferences. They are never transmitted to us. We strongly recommend using a unique password not shared with other services.
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. Children -->
+  <div class="section" id="children">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <h2>Children's Privacy</h2>
+    </div>
+    <div class="section-body">
+      <p>VPN Internet Share is not directed at children under the age of 13. We do not knowingly collect any personal information from children under 13. If you are a parent or guardian and believe your child has used this App in a way that raises privacy concerns, please contact us at the address below and we will take appropriate action.</p>
+      <p>The App is intended for use by individuals who understand how proxy networking works and who are responsible for ensuring their use of the App complies with applicable laws in their jurisdiction.</p>
+    </div>
+  </div>
+
+  <!-- 8. Your Rights -->
+  <div class="section" id="your-rights">
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <h2>Your Rights &amp; Controls</h2>
+    </div>
+    <div class="section-body">
+      <p>Because we do not collect personal data on our servers, most traditional data subject requests (access, deletion, portability) apply entirely within your own device. You are always in control:</p>
+      <ul class="policy-list">
+        <li><strong>Delete session history</strong> — Use the "Clear All" button in the Session History screen within the App.</li>
+        <li><strong>Delete connection profiles</strong> — Remove any profile using the delete button in the Profiles sheet.</li>
+        <li><strong>Clear proxy logs</strong> — Use the Clear button in the Logs tab at any time.</li>
+        <li><strong>Uninstall</strong> — Uninstalling the App removes all locally stored App data from your device permanently.</li>
+        <li><strong>Ad personalisation</strong> — Opt out via your device's Google Ads settings or Meta ad preferences as described above.</li>
+        <li><strong>Disable auto-start</strong> — Toggle off in the App's settings at any time to revoke boot permission usage.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 9. Changes -->
+  <div class="section" id="changes">
+    <div class="section-header">
+      <span class="section-num">09</span>
+      <h2>Changes to This Policy</h2>
+    </div>
+    <div class="section-body">
+      <p>We may update this Privacy Policy from time to time to reflect changes in the App's features, legal requirements, or our practices. When we make material changes, we will update the "Last Updated" date at the top of this page.</p>
+      <p>Continued use of the App after any changes to this policy constitutes your acceptance of the updated terms. We encourage you to review this policy periodically.</p>
+      <div class="info-box">
+        This policy is hosted at a stable URL. The current version will always reflect the policy in force for the current version of the App available on Google Play.
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Contact -->
+  <div class="section" id="contact">
+    <div class="contact-card">
+      <h2>Questions or Concerns?</h2>
+      <p>If you have any questions about this Privacy Policy or how the App handles your data, reach out to the developer directly.</p>
+      <a href="mailto:privacy@cyberterroristdragon.com" class="contact-link">
+        ✉ Contact the Developer
+      </a>
+      <p style="margin-top:20px; font-size:12px; color:var(--muted);">
+        Developer: Cyber Terrorist Dragon<br/>
+        App: VPN Internet Share<br/>
+        Google Play Store
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══ FOOTER ════════════════════════════════════════════════════════════ -->
+<footer>
+  <p>© 2025 <strong>Cyber Terrorist Dragon</strong> — All rights reserved.</p>
+  <p style="margin-top:6px;">VPN Internet Share · Privacy Policy · Version 1.0</p>
+</footer>
+
+</body>
+</html>
+
